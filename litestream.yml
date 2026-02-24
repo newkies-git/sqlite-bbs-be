@@ -1,0 +1,9 @@
+# Litestream configuration
+# Note: You must set up an S3-compatible bucket and provide credentials via env vars:
+# LITESTREAM_ACCESS_KEY_ID, LITESTREAM_SECRET_ACCESS_KEY
+
+dbs:
+  - path: ./backend/bbs.db
+    replicas:
+      - url: s3://${LITESTREAM_BUCKET}/bbs.db
+        type: s3
